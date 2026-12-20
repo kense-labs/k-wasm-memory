@@ -12,5 +12,6 @@ fn main() {
 
     assert(wasm_memory::grow_pages(m, 1) == 0 && m.pages == 2);
     assert(wasm_memory::grow_pages(m, 1) == 2);
+    assert(wasm_memory::memory_diagnostic(99) == "linear memory grow exceeds max_pages");
     print("E2E OK");
 }
