@@ -1,6 +1,6 @@
 # k-wasm-memory
 
-K1047 · 线性内存视图 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1047 · 线性内存视图 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WASM 线性内存视图，按 64KiB 页容量校验偏移与长度，杜绝越界读写并支持受限扩容。
 
@@ -11,7 +11,7 @@ WASM 线性内存视图，按 64KiB 页容量校验偏移与长度，杜绝越�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import wasm_memory;`：
 
 ```sh
-k add kense-labs/k-wasm-memory --version "^0.1.0"
+k add kense-labs/k-wasm-memory --version "^0.1.1"
 k lock
 k audit
 ```
