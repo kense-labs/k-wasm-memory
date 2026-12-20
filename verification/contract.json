@@ -1,0 +1,8 @@
+{
+  "scope": "WASM 线性内存视图，按 64KiB 页容量校验偏移与长度，杜绝越界读写并支持受限扩容。",
+  "domain": "页数 0..3、读取偏移与长度组合共 48 组线性内存边界校验。",
+  "mutant": [
+    "    if offset < 0 || len <= 0 || offset > total || len > total - offset {",
+    "    if offset < 0 || len < 0 || offset > total || len > total - offset {"
+  ]
+}

@@ -1,0 +1,36 @@
+namespace wasm_memory;
+
+import std;
+import .internal.core;
+
+struct LinearMemory {
+    pages:     i64 = 1,
+    max_pages: i64 = 4,
+}
+
+struct MemorySlice {
+    ok:    bool = false,
+    rc:    i64  = 0,
+    start: i64  = 0,
+    end:   i64  = 0,
+}
+
+fn memory_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 { return "ok"; }
+    if rc == 1 { return "linear memory out-of-bounds access"; }
+    return "linear memory grow exceeds max_pages";
+}
+
+fn read_range(m: const LinearMemory&, offset: i64, len: i64) -> MemorySlice {
+    let total = core::page_bytes(m.pages);
+    if offset < 0 || len <= 0 || offset > total || len > total - offset {
+        return MemorySlice { ok: false, rc: 1, .. };
+    }
+    return MemorySlice { ok: true, rc: 0, start: offset, end: offset + len };
+}
+
+fn grow_pages(m: LinearMemory&, delta: i64) -> i64 {
+    if delta < 0 || m.pages + delta > m.max_pages { return 2; }
+    m.pages += delta;
+    return 0;
+}
