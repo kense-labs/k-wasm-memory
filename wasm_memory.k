@@ -1,7 +1,7 @@
 namespace wasm_memory;
 
 import std;
-import .internal.core;
+import .internal.wasm_memory_core;
 
 struct LinearMemory {
     pages:     i64 = 1,
@@ -22,7 +22,7 @@ fn memory_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn read_range(m: const LinearMemory&, offset: i64, len: i64) -> MemorySlice {
-    let total = core::page_bytes(m.pages);
+    let total = wasm_memory_core::page_bytes(m.pages);
     if offset < 0 || len <= 0 || offset > total || len > total - offset {
         return MemorySlice { ok: false, rc: 1, .. };
     }

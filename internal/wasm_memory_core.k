@@ -1,4 +1,4 @@
-namespace core;
+namespace wasm_memory_core;
 
 import std;
 
